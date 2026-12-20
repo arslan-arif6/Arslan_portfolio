@@ -5,7 +5,7 @@ const CONFIG = {
   email: "mailto:ch.arslan4367@gmail.com",
   linkedin: "https://www.linkedin.com/in/arslan-arif-45a62a308/",
   github: "https://github.com/arslan-arif6",
-  fiverr: "https://www.fiverr.com/users/arslan4367/seller_dashboard",
+  fiverr: "https://www.fiverr.com/arslan4367",
 };
 document.querySelectorAll("[data-link]").forEach((a) => { a.href = CONFIG[a.dataset.link] || "#"; });
 
@@ -73,7 +73,7 @@ onScroll();
 
 document.querySelectorAll(".stag").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); setTimeout(() => e.target.classList.add("settled"), 1800); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll(".rv").forEach((el) => io.observe(el));
 
@@ -130,3 +130,15 @@ document.addEventListener("pointermove", (e) => {
   }
   size(); readColor(); frame();
 })();
+/* ============================================================
+   8. Mobile menu
+   ============================================================ */
+const menuBtn = document.getElementById("menu");
+const navEl = document.querySelector(".nav nav");
+function closeMenu() { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+menuBtn.addEventListener("click", () => {
+  const open = navEl.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+navEl.addEventListener("click", (e) => { if (e.target.tagName === "A") closeMenu(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
